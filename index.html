@@ -206,9 +206,11 @@
 
     <section class="panel">
       <h3>Quick level quiz</h3>
+      <div id="quiz-count" style="color:#64748b; font-size:13px; margin-top:8px;"></div>
       <p id="quiz-q" class="ltr" style="margin-top:12px; font-weight:700; font-size:17px;"></p>
       <div id="quiz-opts" class="quiz-opts"></div>
       <div id="quiz-fb" class="feedback" aria-live="polite"></div>
+      <button id="next-q" type="button" class="btn-small">Next question</button>
     </section>
   </div>
 
@@ -238,9 +240,14 @@
         ["📖", "Reading", "Read simple stories, signs, and notices."],
         ["✍️", "Writing", "Write a short introduction in four or five sentences."]
       ],
-      q: "She ___ from Cairo.",
-      opts: ["am", "is", "are", "be"],
-      ans: 1
+      quiz: [
+        { q: "She ___ from Cairo.", opts: ["am", "is", "are", "be"], ans: 1 },
+        { q: "I ___ a student.", opts: ["am", "is", "are", "be"], ans: 0 },
+        { q: "They ___ coffee every morning.", opts: ["drinks", "drink", "drinking", "is drink"], ans: 1 },
+        { q: "This is ___ apple.", opts: ["a", "an", "two", "many"], ans: 1 },
+        { q: "___ you like music?", opts: ["Does", "Are", "Do", "Is"], ans: 2 },
+        { q: "There ___ two books on the table.", opts: ["is", "am", "be", "are"], ans: 3 }
+      ]
     },
     A2: {
       desc: "Practice everyday conversations, past events, future plans, and shopping.",
@@ -250,9 +257,14 @@
         ["📖", "Reading", "Read short, easy stories and messages."],
         ["✍️", "Writing", "Write short personal emails and notes."]
       ],
-      q: "Yesterday, I ___ a great book.",
-      opts: ["readed", "reads", "read", "reading"],
-      ans: 2
+      quiz: [
+        { q: "Yesterday, I ___ a great book.", opts: ["readed", "reads", "read", "reading"], ans: 2 },
+        { q: "We ___ to Alexandria last week.", opts: ["go", "went", "gone", "going"], ans: 1 },
+        { q: "I am going to ___ my friend tonight.", opts: ["visit", "visiting", "visited", "visits"], ans: 0 },
+        { q: "This bag is ___ than that one.", opts: ["cheap", "cheapest", "cheaper", "more cheap"], ans: 2 },
+        { q: "How ___ money do you need?", opts: ["many", "few", "lot", "much"], ans: 3 },
+        { q: "She ___ TV when I called.", opts: ["watches", "was watching", "watch", "has watch"], ans: 1 }
+      ]
     },
     B1: {
       desc: "Build practical fluency by sharing opinions and telling stories.",
@@ -262,9 +274,14 @@
         ["📖", "Reading", "Read general articles and accessible fiction."],
         ["✍️", "Writing", "Organize opinions and write clear formal emails."]
       ],
-      q: "If it rains tomorrow, we ___ at home.",
-      opts: ["stay", "will stay", "stayed", "staying"],
-      ans: 1
+      quiz: [
+        { q: "If it rains tomorrow, we ___ at home.", opts: ["stay", "will stay", "stayed", "staying"], ans: 1 },
+        { q: "I ___ here since 2020.", opts: ["live", "am living", "have lived", "lives"], ans: 2 },
+        { q: "You ___ smoke here. It is not allowed.", opts: ["mustn't", "don't have to", "needn't", "couldn't to"], ans: 0 },
+        { q: "The letter ___ yesterday.", opts: ["sent", "was sent", "is sending", "has send"], ans: 1 },
+        { q: "I enjoy ___ in the park.", opts: ["walk", "to walk", "walked", "walking"], ans: 3 },
+        { q: "The man ___ lives next door is a doctor.", opts: ["which", "whose", "who", "whom he"], ans: 2 }
+      ]
     },
     B2: {
       desc: "Communicate more independently in professional and academic settings.",
@@ -274,9 +291,14 @@
         ["📖", "Reading", "Read reports and analytical articles."],
         ["✍️", "Writing", "Write clear reports and well-supported essays."]
       ],
-      q: "By the time he arrived, the meeting ___ started.",
-      opts: ["has", "have", "had", "was"],
-      ans: 2
+      quiz: [
+        { q: "By the time he arrived, the meeting ___ started.", opts: ["has", "have", "had", "was"], ans: 2 },
+        { q: "If I ___ more time, I would learn Spanish.", opts: ["have", "had", "will have", "would have"], ans: 1 },
+        { q: "She suggested ___ a taxi.", opts: ["take", "to take", "taking", "took"], ans: 2 },
+        { q: "I wish I ___ that yesterday.", opts: ["hadn't said", "didn't say", "don't say", "wouldn't say"], ans: 0 },
+        { q: "By next June, I ___ my studies.", opts: ["finish", "am finishing", "will have finished", "have finished"], ans: 2 },
+        { q: "He denied ___ the window.", opts: ["to break", "break", "broke", "breaking"], ans: 3 }
+      ]
     },
     C1: {
       desc: "Work with precise vocabulary, tone, and implied meaning.",
@@ -286,9 +308,14 @@
         ["📖", "Reading", "Read research and specialized literary texts."],
         ["✍️", "Writing", "Develop clear, connected analytical writing."]
       ],
-      q: "Had I known about the delay, I ___ earlier.",
-      opts: ["would leave", "would have left", "left", "had left"],
-      ans: 1
+      quiz: [
+        { q: "Had I known about the delay, I ___ earlier.", opts: ["would leave", "would have left", "left", "had left"], ans: 1 },
+        { q: "Not only ___ late, but he also forgot the files.", opts: ["he was", "was he", "he is", "did he be"], ans: 1 },
+        { q: "It's high time we ___ a decision.", opts: ["made", "make", "will make", "have make"], ans: 0 },
+        { q: "___ the weather, the match went ahead.", opts: ["Although", "Even", "Despite", "However"], ans: 2 },
+        { q: "She is said ___ the company last year.", opts: ["to leave", "that she left", "leaving", "to have left"], ans: 3 },
+        { q: "Under no circumstances ___ this door.", opts: ["you should open", "should you open", "you open should", "should open you"], ans: 1 }
+      ]
     },
     C2: {
       desc: "Practice flexible, precise communication in complex discussions.",
@@ -298,9 +325,14 @@
         ["📖", "Reading", "Read and evaluate complex texts critically."],
         ["✍️", "Writing", "Adapt a polished style for different audiences."]
       ],
-      q: "Scarcely ___ the announcement when the crowd erupted.",
-      opts: ["he made", "did he make", "had he made", "he had made"],
-      ans: 2
+      quiz: [
+        { q: "Scarcely ___ the announcement when the crowd erupted.", opts: ["he made", "did he make", "had he made", "he had made"], ans: 2 },
+        { q: "Were it not for your help, I ___ .", opts: ["will fail", "failed", "would fail", "had failed"], ans: 2 },
+        { q: "No sooner had we left ___ it started to rain.", opts: ["than", "when", "then", "that"], ans: 0 },
+        { q: "The proposal was rejected, ___ surprised no one.", opts: ["that", "what", "which", "it"], ans: 2 },
+        { q: "Be that as it ___, we must continue.", opts: ["will", "may", "is", "can"], ans: 1 },
+        { q: "Little ___ that his life was about to change.", opts: ["he knew", "he did know", "knew", "did he know"], ans: 3 }
+      ]
     }
   };
 
@@ -312,7 +344,19 @@
   ];
 
   let currentLvl = "B1";
-  let xp = 0;
+
+  const STORE_KEY = "englishflow-progress";
+  let solved = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (Array.isArray(saved)) solved = saved;
+  } catch (e) { /* storage not available: keep progress in memory */ }
+  let xp = solved.length * 10;
+  const qIndex = {};
+
+  function showXp() {
+    document.getElementById("xp-score").textContent = xp + " XP";
+  }
 
   const tabsEl = document.getElementById("level-tabs");
   const skillsEl = document.getElementById("skills-grid");
@@ -357,6 +401,15 @@
       skillsEl.appendChild(c);
     });
 
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const quiz = levels[currentLvl].quiz;
+    const i = qIndex[currentLvl] || 0;
+    const data = quiz[i];
+    const id = currentLvl + ":" + i;
+    document.getElementById("quiz-count").textContent = "Question " + (i + 1) + " of " + quiz.length;
     document.getElementById("quiz-q").textContent = data.q;
     quizFb.textContent = "";
     quizOptsEl.textContent = "";
@@ -367,10 +420,16 @@
       b.textContent = opt;
       b.addEventListener("click", () => {
         if (idx === data.ans) {
-          xp += 10;
-          document.getElementById("xp-score").textContent = xp + " XP";
           quizFb.className = "feedback fb-ok";
-          quizFb.textContent = "Correct! +10 XP";
+          if (solved.includes(id)) {
+            quizFb.textContent = "Correct! You already got points for this one.";
+          } else {
+            solved.push(id);
+            xp = solved.length * 10;
+            showXp();
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(solved)); } catch (e) {}
+            quizFb.textContent = "Correct! +10 XP";
+          }
         } else {
           quizFb.className = "feedback fb-err";
           quizFb.textContent = "Not quite. Try again.";
@@ -411,6 +470,12 @@
     });
   }
 
+  document.getElementById("next-q").addEventListener("click", () => {
+    qIndex[currentLvl] = ((qIndex[currentLvl] || 0) + 1) % levels[currentLvl].quiz.length;
+    renderQuiz();
+  });
+
+  showXp();
   renderTabs();
   renderLevel();
   renderPhrases();
