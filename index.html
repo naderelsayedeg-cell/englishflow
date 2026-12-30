@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EnglishFlow Global — English practice from A1 to C2</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .ltr { direction: ltr; text-align: left; }
+  .hidden { display: none !important; }
+
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 45px 6% 35px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: #dbeafe;
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  header h1 { font-size: clamp(28px, 4vw, 46px); margin-bottom: 10px; }
+  header h1 span { color: var(--accent); }
+  header p {
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+
+  .level-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lvl-btn {
+    padding: 10px 18px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+  .lvl-btn:hover { background: #e2e8f0; }
+  .lvl-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 6%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .panel h2 { font-size: 22px; }
+  .panel h3 { font-size: 18px; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .skill-card {
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .skill-card .ico { font-size: 24px; margin-bottom: 6px; }
+  .skill-card h4 { margin-bottom: 4px; font-size: 15px; }
+  .skill-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 700px) {
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 500px) {
+    .quiz-opts { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover { border-color: var(--accent); background: #eff6ff; }
+
+  .feedback { margin-top: 12px; font-weight: 700; font-size: 14px; }
+  .fb-ok { color: #059669; }
+  .fb-err { color: #dc2626; }
+
+  .xp-box {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .xp-score { font-size: 34px; font-weight: 800; margin-top: 6px; }
+
+  .phrase-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .phrase-item:last-child { border-bottom: none; }
+  .btn-small {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #e2e8f0;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-small:hover { background: #cbd5e1; }
+  .phrase-note {
+    color: var(--accent);
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">ENGLISH PRACTICE • A1 TO C2</span>
+  <h1>EnglishFlow <span>Global</span></h1>
+  <p>Practice listening, speaking, reading, and writing across six English levels, with short quizzes, points, and useful everyday phrases.</p>
+  <div id="level-tabs" class="level-tabs"></div>
+</header>
+
+<main class="container">
+  <div>
+    <section class="panel">
+      <h2>Level path: <span id="eng-level-title" style="color:#2563eb;"></span></h2>
+      <p id="eng-level-desc" style="color:#64748b; margin-top:6px;"></p>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Quick level quiz</h3>
+      <p id="quiz-q" class="ltr" style="margin-top:12px; font-weight:700; font-size:17px;"></p>
+      <div id="quiz-opts" class="quiz-opts"></div>
+      <div id="quiz-fb" class="feedback" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <aside>
+    <div class="xp-box">
+      <div>Your points (XP)</div>
+      <div id="xp-score" class="xp-score">0 XP</div>
+      <div style="font-size:12px; opacity:0.9; margin-top:4px;">Each correct answer earns 10 XP.</div>
+    </div>
+
+    <section class="panel">
+      <h3>Everyday English phrases</h3>
+      <div id="phrases-list"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>© 2026 EnglishFlow Global • Practice English at your own pace.</footer>
+
+<script>
+  const levels = {
+    A1: {
+      desc: "Start with introductions, greetings, and the simple present.",
+      skills: [
+        ["🎧", "Listening", "Follow slow, clear everyday conversations."],
+        ["🗣️", "Speaking", "Use short phrases for requests and introductions."],
+        ["📖", "Reading", "Read simple stories, signs, and notices."],
+        ["✍️", "Writing", "Write a short introduction in four or five sentences."]
+      ],
+      q: "She ___ from Cairo.",
+      opts: ["am", "is", "are", "be"],
+      ans: 1
+    },
+    A2: {
+      desc: "Practice everyday conversations, past events, future plans, and shopping.",
+      skills: [
+        ["🎧", "Listening", "Understand travel and restaurant conversations."],
+        ["🗣️", "Speaking", "Describe routines, plans, and past experiences."],
+        ["📖", "Reading", "Read short, easy stories and messages."],
+        ["✍️", "Writing", "Write short personal emails and notes."]
+      ],
+      q: "Yesterday, I ___ a great book.",
+      opts: ["readed", "reads", "read", "reading"],
+      ans: 2
+    },
+    B1: {
+      desc: "Build practical fluency by sharing opinions and telling stories.",
+      skills: [
+        ["🎧", "Listening", "Follow podcasts and interviews at a moderate pace."],
+        ["🗣️", "Speaking", "Discuss work, study, and everyday interests."],
+        ["📖", "Reading", "Read general articles and accessible fiction."],
+        ["✍️", "Writing", "Organize opinions and write clear formal emails."]
+      ],
+      q: "If it rains tomorrow, we ___ at home.",
+      opts: ["stay", "will stay", "stayed", "staying"],
+      ans: 1
+    },
+    B2: {
+      desc: "Communicate more independently in professional and academic settings.",
+      skills: [
+        ["🎧", "Listening", "Follow lectures and films without subtitles."],
+        ["🗣️", "Speaking", "Explain complex ideas and support your points."],
+        ["📖", "Reading", "Read reports and analytical articles."],
+        ["✍️", "Writing", "Write clear reports and well-supported essays."]
+      ],
+      q: "By the time he arrived, the meeting ___ started.",
+      opts: ["has", "have", "had", "was"],
+      ans: 2
+    },
+    C1: {
+      desc: "Work with precise vocabulary, tone, and implied meaning.",
+      skills: [
+        ["🎧", "Listening", "Follow different accents and fast discussions."],
+        ["🗣️", "Speaking", "Present ideas and take part in negotiations."],
+        ["📖", "Reading", "Read research and specialized literary texts."],
+        ["✍️", "Writing", "Develop clear, connected analytical writing."]
+      ],
+      q: "Had I known about the delay, I ___ earlier.",
+      opts: ["would leave", "would have left", "left", "had left"],
+      ans: 1
+    },
+    C2: {
+      desc: "Practice flexible, precise communication in complex discussions.",
+      skills: [
+        ["🎧", "Listening", "Understand natural-speed audio on many topics."],
+        ["🗣️", "Speaking", "Use tone effectively in abstract discussions."],
+        ["📖", "Reading", "Read and evaluate complex texts critically."],
+        ["✍️", "Writing", "Adapt a polished style for different audiences."]
+      ],
+      q: "Scarcely ___ the announcement when the crowd erupted.",
+      opts: ["he made", "did he make", "had he made", "he had made"],
+      ans: 2
+    }
+  };
+
+  const phrases = [
+    { en: "Let's get straight to the point.", note: "Use this to begin with the main idea and skip extra detail." },
+    { en: "That makes a lot of sense.", note: "Say this when an idea seems logical or easy to understand." },
+    { en: "I'm working on improving my fluency.", note: "Use the present continuous for a skill you are actively developing." },
+    { en: "Could you repeat that a bit slower?", note: "A polite request when someone is speaking too quickly." }
+  ];
+
+  let currentLvl = "B1";
+  let xp = 0;
+
+  const tabsEl = document.getElementById("level-tabs");
+  const skillsEl = document.getElementById("skills-grid");
+  const quizOptsEl = document.getElementById("quiz-opts");
+  const quizFb = document.getElementById("quiz-fb");
+
+  function renderTabs() {
+    tabsEl.textContent = "";
+    Object.keys(levels).forEach(lvl => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lvl-btn" + (lvl === currentLvl ? " active" : "");
+      b.textContent = lvl;
+      b.setAttribute("aria-pressed", String(lvl === currentLvl));
+      b.addEventListener("click", () => {
+        currentLvl = lvl;
+        renderTabs();
+        renderLevel();
+      });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function renderLevel() {
+    const data = levels[currentLvl];
+    document.getElementById("eng-level-title").textContent = currentLvl;
+    document.getElementById("eng-level-desc").textContent = data.desc;
+
+    skillsEl.textContent = "";
+    data.skills.forEach(s => {
+      const c = document.createElement("div");
+      c.className = "skill-card";
+      const ico = document.createElement("div");
+      ico.className = "ico";
+      ico.setAttribute("aria-hidden", "true");
+      ico.textContent = s[0];
+      const h = document.createElement("h4");
+      h.textContent = s[1];
+      const p = document.createElement("p");
+      p.textContent = s[2];
+      c.append(ico, h, p);
+      skillsEl.appendChild(c);
+    });
+
+    document.getElementById("quiz-q").textContent = data.q;
+    quizFb.textContent = "";
+    quizOptsEl.textContent = "";
+    data.opts.forEach((opt, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn ltr";
+      b.textContent = opt;
+      b.addEventListener("click", () => {
+        if (idx === data.ans) {
+          xp += 10;
+          document.getElementById("xp-score").textContent = xp + " XP";
+          quizFb.className = "feedback fb-ok";
+          quizFb.textContent = "Correct! +10 XP";
+        } else {
+          quizFb.className = "feedback fb-err";
+          quizFb.textContent = "Not quite. Try again.";
+        }
+      });
+      quizOptsEl.appendChild(b);
+    });
+  }
+
+  function renderPhrases() {
+    const list = document.getElementById("phrases-list");
+    list.textContent = "";
+    phrases.forEach(ph => {
+      const wrap = document.createElement("div");
+      wrap.className = "phrase-item";
+      const en = document.createElement("div");
+      en.className = "ltr";
+      en.style.fontWeight = "700";
+      en.textContent = ph.en;
+
+      const note = document.createElement("div");
+      note.className = "phrase-note hidden";
+      note.textContent = ph.note;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-small";
+      btn.textContent = "Show usage note";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", () => {
+        const isHidden = note.classList.toggle("hidden");
+        btn.textContent = isHidden ? "Show usage note" : "Hide usage note";
+        btn.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      wrap.append(en, btn, note);
+      list.appendChild(wrap);
+    });
+  }
+
+  renderTabs();
+  renderLevel();
+  renderPhrases();
+</script>
+</body>
+</html>
